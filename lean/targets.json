@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211830-0C6B-JenzerChebyshevPowerLawForThreeFactorRotorLoops",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every three-factor same-order rotor loop satisfy\n$$\n\\left\\langle \\Theta_3^{\\,n} \\right\\rangle_0\n   = T_n\\bigl(\\langle \\Theta_3 \\rangle_0\\bigr)\n\\qquad\\text{for every }n\\in\\mathbb{N}_0?\n$$\n\nHere $\\langle x\\rangle_0$ is the grade-zero scalar projection. The Chebyshev polynomials of the first kind are given by\n$$\nT_0(x)=1,\\qquad T_1(x)=x,\\qquad\nT_{m+2}(x)=2xT_{m+1}(x)-T_m(x)\\quad(m\\ge 0).\n$$",
+          "title": "Jenzer’s Chebyshev power question for three-factor rotor loops",
+          "value": "Determines whether the scalar part of a three-factor loop controls the scalar parts of all its powers through the first-kind Chebyshev polynomials."
+        },
+        "zh": {
+          "statement": "对每个三因子同序转子环，下式是否对所有非负整数 $n$ 成立？\n$$\n\\left\\langle \\Theta_3^{\\,n} \\right\\rangle_0\n   = T_n\\bigl(\\langle \\Theta_3 \\rangle_0\\bigr).\n$$\n\n其中 $\\langle x\\rangle_0$ 表示零阶标量投影。第一类切比雪夫多项式由下列递推给出。\n$$\nT_0(x)=1,\\qquad T_1(x)=x,\\qquad\nT_{m+2}(x)=2xT_{m+1}(x)-T_m(x)\\quad(m\\ge 0).\n$$",
+          "title": "Jenzer 的三因子转子环切比雪夫幂次问题",
+          "value": "判定三因子转子环本身的标量部分能否通过第一类切比雪夫多项式确定其所有非负整数幂的标量部分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nik Jenzer"
+        ],
+        "locator": "Chapter eight, section four, page thirty-two, the third open front, Powers and Longer Words. 第八章第四节第三十二页，第三项开放问题「幂与更长的乘积字」。",
+        "path": "README.md",
+        "prior_credit": "Nik Jenzer proves the scalar formula for a single loop, gives the two-factor Chebyshev identity and reports numerical evidence in the three-factor case. Nik Jenzer 证明了单个转子环的标量公式，给出二因子切比雪夫恒等式，并报告三因子情形的数值证据。",
+        "revision": "d741a1efc13251170405d29bbd1918a28bb0904d",
+        "sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff"
+      },
+      "state": "preparing",
+      "target_digest": "095731ecdf882e5f10f303b0228d8b2fe526ba3454cfc45dbe7216c8847c6cf2"
+    }
+  }
 }
