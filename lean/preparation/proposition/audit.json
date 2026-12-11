@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degenerate forms lie outside the source setup. The ambient dimension has no separately imposed lower bound.",
+      "clause": "ambient-form",
+      "conclusion": "The scalar identity is asserted in each allowed Clifford algebra for every triple meeting the later hypotheses.",
+      "definitions": "The real module and finite-dimensional instances specify the space in the definition of the associated Clifford algebra.",
+      "dependencies": "The ambient setting is stated on page eight at the start of Section Two point One. Lean uses real quadratic forms and their nondegeneracy predicate.",
+      "hypotheses": "The hypothesis of nondegeneracy is the source assumption on the quadratic form and leaves its real signature arbitrary.",
+      "nonvacuity": "The source star construction supplies a nondegenerate negative definite four-dimensional example with three admissible bivectors.",
+      "quantifiers": "The proposition universally binds the real space and its quadratic form before the bivector and angle data.",
+      "scope_and_credit": "Nik Jenzer states the ambient assumptions for the Clifford algebra in which the independently posed three-factor question is read.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index repetition is excluded from the anticommutation hypothesis. Basis status and decomposability are unrestricted.",
+      "clause": "bivector-family",
+      "conclusion": "These three hypotheses determine the families for which the scalar power identity is asserted.",
+      "definitions": "Membership in exterior degree two under the canonical grade equivalence encodes homogeneous Clifford bivectors.",
+      "dependencies": "Section One point One and Definition Three point Two specify the family. The exterior equivalence locates degree two while multiplication stays in the Clifford algebra.",
+      "hypotheses": "Every bivector squares to negative one and every pair of distinct bivectors anticommutes. These are the full family hypotheses.",
+      "nonvacuity": "One common negative unit generator and three distinct negative unit leaf generators give a triple satisfying all three hypotheses.",
+      "quantifiers": "A function on a three-element index set gives every ordered triple, and anticommutation is quantified over all distinct indices.",
+      "scope_and_credit": "Jenzer’s unit-family definition supplies the scope. The condition called the star condition is the separate hypothesis of Definition Three point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero angle both the forward rotor and its reversion are the identity. Vanishing sine or cosine is permitted.",
+      "clause": "rotors-and-reversion",
+      "conclusion": "The factors used in the return product are the reversions of the respective forward rotors, with the sine term negated.",
+      "definitions": "A rotor is the scalar cosine of the half-angle plus the bivector scaled by the sine of that half-angle. Reversion fixes the scalar and negates grade two.",
+      "dependencies": "Sections One point One and Two point Three give the rotor formula. Definition Two point Two gives the grade sign for reversion.",
+      "hypotheses": "The real angles have no size or nonvanishing restriction. Bivector grades and squares supply the source rotor properties.",
+      "nonvacuity": "The angle map with every angle zero is an allowed choice for each admissible bivector family.",
+      "quantifiers": "Every triple of real angles is allowed, with one angle attached to each indexed bivector.",
+      "scope_and_credit": "The half-angle and reversion conventions come from Jenzer’s definitions on pages five, eight and nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition still applies when any individual factor equals the identity. Increasing order is retained in both lists.",
+      "clause": "same-order-loop",
+      "conclusion": "The resulting same-order loop is the element whose scalar part and powered scalar parts occur in the final equality.",
+      "definitions": "The loop is the forward product times the product of the three individual reversions. Both products follow increasing index order.",
+      "dependencies": "Page five defines both chains. The Lean list enumerates the indices in increasing order and multiplies the mapped Clifford factors in that order.",
+      "hypotheses": "The ordering is part of the object defined in the source. No permutation or extra condition is introduced.",
+      "nonvacuity": "Admissible families from the star construction and arbitrary angle choices furnish same-order loops.",
+      "quantifiers": "The fixed three indices of the bivector and angle tuples are used exactly once in each product.",
+      "scope_and_credit": "Jenzer’s third open front refers to the same-order loop defined in Section One point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The projection sends the unit to one and the zero element to zero. The formula permits a vanishing loop scalar.",
+      "clause": "scalar-projection",
+      "conclusion": "It reads a real scalar from the powered loop on the left and from the original loop for the Chebyshev argument.",
+      "definitions": "The exterior-algebra scalar map after the grade equivalence reads the native real coefficient in degree zero.",
+      "dependencies": "Definition Two point One on page eight gives the empty-index coefficient as the scalar projection. Lean implements it through the exterior grading.",
+      "hypotheses": "The same projection is used for both occurrences of the scalar part, in the fixed real Clifford algebra.",
+      "nonvacuity": "The scalar projection is defined throughout the algebra and sends the unit of every admissible algebra to one.",
+      "quantifiers": "The scalar projection is defined on any element of the Clifford algebra associated to the chosen quadratic form.",
+      "scope_and_credit": "Jenzer uses this standard grade-zero projection in the third open front for the loop and its powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial first component gives exponent zero and the first step gives exponent one, matching the two displayed bases.",
+      "clause": "first-kind-chebyshev",
+      "conclusion": "After the given number of steps the first component carries the first-kind Chebyshev value of that index.",
+      "definitions": "The initial pair contains the constant one and the evaluation point. Each step advances both adjacent values and computes the next term by the first-kind recurrence.",
+      "dependencies": "Page thirty-two names the Chebyshev polynomial in the two-factor formula. The frozen README supplies the standard first-kind recurrence used for that comparison.",
+      "hypotheses": "The recurrence holds at every nonnegative index and takes a real argument without a division or an interval restriction.",
+      "nonvacuity": "The recurrence defines a real value at each natural index for any real scalar arising from an admissible loop.",
+      "quantifiers": "The polynomial index is a natural number and the real evaluation point is the scalar projection of the loop.",
+      "scope_and_credit": "The recurrence fixes the conventional normalization of the polynomials in the paper and preserves Jenzer’s proposed comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and first powers agree with the base values. The substantive comparison starts at the second power.",
+      "clause": "three-factor-power-equality",
+      "conclusion": "The proposition asserts the universal equality whose truth is asked about in the frozen manuscript, with the same ordering and Chebyshev index.",
+      "definitions": "The left-hand side takes the scalar part after powering the same-order loop. The right-hand side evaluates the corresponding polynomial at the original loop scalar.",
+      "dependencies": "The source two-factor identity gives the form of the equation. The next sentence in Open Front Three reports the three-factor numerical observation.",
+      "hypotheses": "The quantified three-factor family, real angle range and grade conditions are those fixed by the preceding source definitions.",
+      "nonvacuity": "The source star-family construction yields admissible triples, with unrestricted real angles and natural exponents.",
+      "quantifiers": "For each admissible ambient form, bivector triple and angle triple, the target asks for the equality at every natural exponent.",
+      "scope_and_credit": "Credit for the observation goes to Nik Jenzer. The frozen proposition isolates the three-factor comparison within Open Front Three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "995e56d612c0ac46222346b30900a32f0bb6879cc77f50ffe1e292497e563691",
+  "repository": "lean4human/L4H-20261211-211830-0C6B-JenzerChebyshevPowerLawForThreeFactorRotorLoops",
+  "reviewer_operation": "site-review-NhW9hUdyVFfmc6hx1f-cLMjCavciplqk7rEAfsxbrRU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page thirty-two, Chapter Eight, Section Four, reports that the two-factor Chebyshev reduction also appears numerically for three factors. The target expresses the resulting question as a universal equality for precisely three factors in the setting of pages five and eight through ten. It preserves the homogeneous bivector assumptions, real angles, the increasing order in both products, the native scalar projection and the first-kind normalization. The source leaves the index implicit in the polynomial notation. Natural exponents use the conventional indices and include the identity at exponent zero. The source paragraph gives the two-factor case and then treats closed forms from four factors onward and the longer words as separate directions. The adjacent higher-grade discussion has its own question about the components of a single loop.",
+  "source_digest": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff",
+  "target_id": "proposition"
+}

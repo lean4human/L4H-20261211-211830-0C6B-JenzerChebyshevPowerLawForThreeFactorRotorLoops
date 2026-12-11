@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be any finite-dimensional real vector space and let $q$ be a nondegenerate quadratic form of arbitrary signature. In $C=\\mathrm{Cl}(V,q)$",
+      "id": "ambient-form",
+      "lean_fragment": "∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V),\n    q.Nondegenerate →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $B_1,B_2,B_3$ be homogeneous bivectors satisfying\n$$\nB_i^2=-1\\quad(1\\le i\\le 3),\\qquad\nB_iB_j=-B_jB_i\\quad(i\\ne j).\n$$",
+      "id": "bivector-family",
+      "lean_fragment": "∀ (B : Fin 3 → CliffordAlgebra q),\n      (∀ i, CliffordAlgebra.equivExterior q (B i) ∈ ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i, B i ^ 2 = -1) →\n      (∀ i j, i ≠ j → B i * B j = -(B j * B i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary real angles $\\theta_1,\\theta_2,\\theta_3$, set\n$$\nU_i=\\cos(\\theta_i/2)+B_i\\sin(\\theta_i/2),\\qquad\n\\widetilde U_i=\\cos(\\theta_i/2)-B_i\\sin(\\theta_i/2),\n$$\nwhere the tilde denotes Clifford reversion.",
+      "id": "rotors-and-reversion",
+      "lean_fragment": "∀ (θ : Fin 3 → ℝ) (n : ℕ),\n        let rotor (i : Fin 3) : CliffordAlgebra q :=\n          algebraMap ℝ (CliffordAlgebra q) (Real.cos (θ i / 2)) +\n            Real.sin (θ i / 2) • B i\n        let indices := List.finRange 3\n        let rotorLoop :=\n          (indices.map rotor).prod *\n            (indices.map (fun i => CliffordAlgebra.reverse (rotor i))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The loop uses increasing index order in both products.\n$$\n\\Theta_3=(U_1U_2U_3)(\\widetilde U_1\\widetilde U_2\\widetilde U_3).\n$$",
+      "id": "same-order-loop",
+      "lean_fragment": "let indices := List.finRange 3\n        let rotorLoop :=\n          (indices.map rotor).prod *\n            (indices.map (fun i => CliffordAlgebra.reverse (rotor i))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\langle x\\rangle_0$ is the grade-zero scalar projection.",
+      "id": "scalar-projection",
+      "lean_fragment": "let scalarPart (x : CliffordAlgebra q) : ℝ :=\n          ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)\n        let a := scalarPart rotorLoop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Chebyshev polynomials of the first kind are given by\n$$\nT_0(x)=1,\\qquad T_1(x)=x,\\qquad\nT_{m+2}(x)=2xT_{m+1}(x)-T_m(x)\\quad(m\\ge 0).\n$$",
+      "id": "first-kind-chebyshev",
+      "lean_fragment": "let chebyshevValues : ℝ × ℝ :=\n          Nat.rec (1, a) (fun _ values => (values.2, 2 * a * values.2 - values.1)) n\n        scalarPart (rotorLoop ^ n) = chebyshevValues.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every three-factor same-order rotor loop satisfy\n$$\n\\left\\langle \\Theta_3^{\\,n} \\right\\rangle_0\n   = T_n\\bigl(\\langle \\Theta_3 \\rangle_0\\bigr)\n\\qquad\\text{for every }n\\in\\mathbb{N}_0?\n$$",
+      "id": "three-factor-power-equality",
+      "lean_fragment": "scalarPart (rotorLoop ^ n) = chebyshevValues.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d741a1efc13251170405d29bbd1918a28bb0904d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies every permitted bivector triple, all real angles and every nonnegative integer exponent. It asks whether the scalar projection of the loop power equals the corresponding first-kind Chebyshev value at the scalar projection of the loop.",
+      "credit": "Nik Jenzer proved the scalar formula for a single same-order loop, explained the Chebyshev law for two factors and reported numerical evidence for the three-factor case in the third open front of his preprint.",
+      "motivation": "Jenzer shows that the two-factor rotor loop has a Chebyshev formula for the scalar part of each power and reports the same pattern numerically for three factors. The question asks whether that pattern holds throughout the stated three-factor family.",
+      "statement": "Does every three-factor same-order rotor loop satisfy\n$$\n\\left\\langle \\Theta_3^{\\,n} \\right\\rangle_0\n   = T_n\\bigl(\\langle \\Theta_3 \\rangle_0\\bigr)\n\\qquad\\text{for every }n\\in\\mathbb{N}_0?\n$$\n\nHere $\\langle x\\rangle_0$ is the grade-zero scalar projection. The Chebyshev polynomials of the first kind are given by\n$$\nT_0(x)=1,\\qquad T_1(x)=x,\\qquad\nT_{m+2}(x)=2xT_{m+1}(x)-T_m(x)\\quad(m\\ge 0).\n$$",
+      "title": "Jenzer’s Chebyshev power question for three-factor rotor loops"
+    },
+    "zh": {
+      "contribution": "形式化陈述覆盖每组满足假设的三个双向量、任意实角与任意非负整数指数，并询问转子环幂的标量投影是否等于在原环标量投影处求得的相应第一类切比雪夫值。",
+      "credit": "Nik Jenzer 证明单个同序转子环的标量公式，说明二因子情形的切比雪夫规律，并在预印本第三项开放问题中报告三因子情形的数值证据。",
+      "motivation": "Jenzer 说明二因子转子环各次幂的标量部分可由切比雪夫多项式求得，并报告三因子情形中观察到的同样规律。本题询问这一规律是否适用于所述的全部三因子族。",
+      "statement": "对每个三因子同序转子环，下式是否对所有非负整数 $n$ 成立？\n$$\n\\left\\langle \\Theta_3^{\\,n} \\right\\rangle_0\n   = T_n\\bigl(\\langle \\Theta_3 \\rangle_0\\bigr).\n$$\n\n其中 $\\langle x\\rangle_0$ 表示零阶标量投影。第一类切比雪夫多项式由下列递推给出。\n$$\nT_0(x)=1,\\qquad T_1(x)=x,\\qquad\nT_{m+2}(x)=2xT_{m+1}(x)-T_m(x)\\quad(m\\ge 0).\n$$",
+      "title": "Jenzer 的三因子转子环切比雪夫幂次问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211830-0C6B-JenzerChebyshevPowerLawForThreeFactorRotorLoops",
+  "review_scope": {
+    "boundary_cases": "Exponent zero gives the identity element and the constant polynomial value one. Exponent one gives the scalar projection itself on both sides. All real angles, including zero angles, are permitted.",
+    "correspondence": {
+      "conclusion": "For every nonnegative integer power, the source question asks whether the scalar projection of the powered loop equals the first-kind Chebyshev value evaluated at the scalar projection of the loop itself.",
+      "correspondence": "The two increasing products enforce same-index-order reversion. Scalar projection is applied after exponentiation on the left and before the Chebyshev evaluation on the right, as in the source identity.",
+      "definitions": "The frozen target uses Clifford multiplication and factorwise reversion, native scalar projection via the exterior grading, and the adjacent-value recurrence for the first-kind Chebyshev polynomials.",
+      "hypotheses": "The source setting is a finite-dimensional real space with a nondegenerate quadratic form. Every input consists of three homogeneous bivectors with square negative one and pairwise anticommutation, and three arbitrary real angles.",
+      "reviewer": "site-review-NhW9hUdyVFfmc6hx1f-cLMjCavciplqk7rEAfsxbrRU",
+      "scope": "This is the three-factor part of Open Front Three. Jenzer supplies the two-factor case and records separate open directions for powers with four or more factors and for two specified longer words.",
+      "source_statement": "The third open front on page thirty-two gives the two-factor Chebyshev identity and reports an analogous numerical reduction for three factors. The frozen README asks the universal three-factor question suggested by that observation."
+    },
+    "dependencies": "Sections One through Three of Jenzer’s paper fix the loop convention, ambient Clifford algebra, scalar projection, reversion and unit-family hypotheses. The Lean target uses Mathlib for those objects and encodes the first-kind recurrence directly.",
+    "domains": "The ambient form has arbitrary nondegenerate real signature. The target quantifies over three bivectors and three real angles with finite indices and over all natural numbers as exponents.",
+    "nonvacuity": "The construction of Section Three gives three bivectors from one central unit generator and three leaf generators in a negative definite four-dimensional real Clifford algebra. All real angle triples are available for this family.",
+    "preparer": "site-publication-d741a1efc13251170405d29bbd1918a28bb0904d",
+    "reviewer": "site-review-NhW9hUdyVFfmc6hx1f-cLMjCavciplqk7rEAfsxbrRU",
+    "source_sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff",
+    "target_digest": "095731ecdf882e5f10f303b0228d8b2fe526ba3454cfc45dbe7216c8847c6cf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nik Jenzer"
+    ],
+    "locator": "Chapter eight, section four, page thirty-two, the third open front, Powers and Longer Words. 第八章第四节第三十二页，第三项开放问题「幂与更长的乘积字」。",
+    "path": "README.md",
+    "prior_credit": "Nik Jenzer proves the scalar formula for a single loop, gives the two-factor Chebyshev identity and reports numerical evidence in the three-factor case. Nik Jenzer 证明了单个转子环的标量公式，给出二因子切比雪夫恒等式，并报告三因子情形的数值证据。",
+    "revision": "d741a1efc13251170405d29bbd1918a28bb0904d",
+    "sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff"
+  },
+  "source_digest": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff",
+  "sources": {
+    "README.md": {
+      "sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Trigonometric\nimport Mathlib.Algebra.CharP.Invertible\nimport Mathlib.LinearAlgebra.CliffordAlgebra.Contraction\nimport Mathlib.LinearAlgebra.QuadraticForm.Radical\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V),\n    q.Nondegenerate →\n    ∀ (B : Fin 3 → CliffordAlgebra q),\n      (∀ i, CliffordAlgebra.equivExterior q (B i) ∈ ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i, B i ^ 2 = -1) →\n      (∀ i j, i ≠ j → B i * B j = -(B j * B i)) →\n      ∀ (θ : Fin 3 → ℝ) (n : ℕ),\n        let rotor (i : Fin 3) : CliffordAlgebra q :=\n          algebraMap ℝ (CliffordAlgebra q) (Real.cos (θ i / 2)) +\n            Real.sin (θ i / 2) • B i\n        let indices := List.finRange 3\n        let rotorLoop :=\n          (indices.map rotor).prod *\n            (indices.map (fun i => CliffordAlgebra.reverse (rotor i))).prod\n        let scalarPart (x : CliffordAlgebra q) : ℝ :=\n          ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)\n        let a := scalarPart rotorLoop\n        let chebyshevValues : ℝ × ℝ :=\n          Nat.rec (1, a) (fun _ values => (values.2, 2 * a * values.2 - values.1)) n\n        scalarPart (rotorLoop ^ n) = chebyshevValues.1\n",
+    "state": "preparing",
+    "target_digest": "095731ecdf882e5f10f303b0228d8b2fe526ba3454cfc45dbe7216c8847c6cf2"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "判定三因子转子环本身的标量部分能否通过第一类切比雪夫多项式确定其所有非负整数幂的标量部分。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero gives the identity element and the constant polynomial value one. Exponent one gives the scalar projection itself on both sides. All real angles, including zero angles, are permitted.",
+        "correspondence": {
+          "conclusion": "For every nonnegative integer power, the source question asks whether the scalar projection of the powered loop equals the first-kind Chebyshev value evaluated at the scalar projection of the loop itself.",
+          "correspondence": "The two increasing products enforce same-index-order reversion. Scalar projection is applied after exponentiation on the left and before the Chebyshev evaluation on the right, as in the source identity.",
+          "definitions": "The frozen target uses Clifford multiplication and factorwise reversion, native scalar projection via the exterior grading, and the adjacent-value recurrence for the first-kind Chebyshev polynomials.",
+          "hypotheses": "The source setting is a finite-dimensional real space with a nondegenerate quadratic form. Every input consists of three homogeneous bivectors with square negative one and pairwise anticommutation, and three arbitrary real angles.",
+          "reviewer": "site-review-NhW9hUdyVFfmc6hx1f-cLMjCavciplqk7rEAfsxbrRU",
+          "scope": "This is the three-factor part of Open Front Three. Jenzer supplies the two-factor case and records separate open directions for powers with four or more factors and for two specified longer words.",
+          "source_statement": "The third open front on page thirty-two gives the two-factor Chebyshev identity and reports an analogous numerical reduction for three factors. The frozen README asks the universal three-factor question suggested by that observation."
+        },
+        "dependencies": "Sections One through Three of Jenzer’s paper fix the loop convention, ambient Clifford algebra, scalar projection, reversion and unit-family hypotheses. The Lean target uses Mathlib for those objects and encodes the first-kind recurrence directly.",
+        "domains": "The ambient form has arbitrary nondegenerate real signature. The target quantifies over three bivectors and three real angles with finite indices and over all natural numbers as exponents.",
+        "evidence": {
+          "audit_sha256": "30715ec61075ce773b05ae7430a74946e25e7625fd3b9c8e9a6cccb46d546bae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "995e56d612c0ac46222346b30900a32f0bb6879cc77f50ffe1e292497e563691"
+        },
+        "nonvacuity": "The construction of Section Three gives three bivectors from one central unit generator and three leaf generators in a negative definite four-dimensional real Clifford algebra. All real angle triples are available for this family.",
+        "preparer": "site-publication-d741a1efc13251170405d29bbd1918a28bb0904d",
+        "reviewer": "site-review-NhW9hUdyVFfmc6hx1f-cLMjCavciplqk7rEAfsxbrRU",
+        "source_sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff",
+        "target_digest": "095731ecdf882e5f10f303b0228d8b2fe526ba3454cfc45dbe7216c8847c6cf2"
+      },
       "source": {
         "authors": [
           "Nik Jenzer"
@@ -34,7 +58,7 @@
         "revision": "d741a1efc13251170405d29bbd1918a28bb0904d",
         "sha256": "ce57c8af54e4b63fe8b1caf837a12e3cc821af3c18d8b499f89786c45edddbff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "095731ecdf882e5f10f303b0228d8b2fe526ba3454cfc45dbe7216c8847c6cf2"
     }
   }
